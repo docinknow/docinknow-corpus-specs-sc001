@@ -1,0 +1,39 @@
+La recherche lexicale augmente la précision lorsque les requêtes (textuelles) contiennent des références ou des expressions métier discriminantes.
+La recherche sémantique augmente le recall de par la compréhension d'expressions ayant le même sens mais ne partageant pas le même lexique.
+
+
+# Pipeline ingestion/indexation
+1. Identification des sources documentaires
+2. Classification par type de format : identification du format
+3. Représentation canonique du document : extraction structurée du contenu, normalisation du contenu en fonction du format
+    - Document → Sections → Paragraphes / Tableaux / Images / Procédures
+    L'extraction structurée préserve l'information contenue dans la structure des documents
+    3.1 Techniques OCR : Tesseract
+    3.2 Extraction de tableau : Docling (DoclingDocument : conserve la hiérarchie de document)
+    3.3 Extraction des graphiques, images : Modèles vision-langage: Azure Document Intelligence, Google Document AI
+
+4. Nettoyage des artefacts extraits, normalisation
+
+5. Insertion de metadata dans les objets documentaires
+    5.1 Metadata de gouvernance & securité : version, ACL
+    5.2 Metadata de recherche
+    5.3 Metadata documentaire
+    5.4 Metadata de lineage (qualité, parser...)
+6. Document d'indexation :
+    - Document dérivé de la représentation canonique
+    - Chunk → Texte original + Texte indexable + Métadonnées + Embedding
+
+7. Enrichissement des chunks (faciliter la recherche sémantique, discriminer les cas ambigues)
+8. Indexation sémantique : embeddings vectorisation des chunks enrichis  : modele embeddings intfloat/multilingual-e5-small + ANN (Approximate Nearest Neighbour)
+9. Indexation lexicale BM-25
+10. Insertion du modele documentaires dans un moteur de recherche comme OpenSearch ou PostgreSQL+pgvector
+11. Mesure, validation et publication des indexes
+
+# Pipeline de retrieval
+1. Recuperation de la requete
+2. Recupération du contexte de sécurité
+3. Generation de la requete vers le moteur d'indexation avec des filtres
+4. Recuperation des chunks filtrés par les métadata 
+5. Vérification des chunks recupérés
+6. Construction du prompt enrichi
+7. Soumission du prompt au LLM

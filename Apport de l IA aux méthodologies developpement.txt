@@ -1,0 +1,34 @@
+Apport de l'IA aux méthodologies de développement de bout en bout ?
+
+- Qu'est ce que l'IA mofifie dans ce processus ?
+- Comment le processus est adapté pour exploiter au mieux l'IA ?
+
+KIRO, EARS sont des termes nouveaux qui apparaissent avec les méthodologies qui 
+s'appuient sur des assistants intelligents .
+- KIRO est un format
+- AWS KIRO : service de codage agentique de AWS
+	-	Objectif : transformer une idée en plan d'implémentation détaillé
+	-	Fait référence a la séquence : requirements.md → design.md → tasks.md
+	
+EARS : 	
+
+WORKFLOW:
+- 	L'utilisateur approuve chaque phase avant la suivante
+- 	2 variantes : 
+	- Requirements first (besoin), 
+	- Design First (architecture)
+	
+**Identité de la personne habilité, approbation**
+- Quels sont les acteurs en charge de la validation (gate de validation)
+- Quel probleme adresse le développement assisté par IA ?
+	- Drift entre les intentions et le code généré
+	- Principale cause du Drift : le manque de contexte donné aux modeles. 
+		Ce contexte est fourni par les artefacts au fil du processus de développement.
+
+		Ce contexte evolue avec les étapes de réalisation.
+
+		Le contexte est matérialisé par des fichiers générés a chacune des étapes : requirements.md → design.md → tasks.md
+
+		A chacune de ces étapes, les modeles sont alimentés avec les directives strictement nécessaires à la génération de l'étape suivante.
+		
+Avant d'engager des travaux d'ingenieirie : il est nécessaire de prendre une décision humaine sur la valeur d'une initiative/intention		
